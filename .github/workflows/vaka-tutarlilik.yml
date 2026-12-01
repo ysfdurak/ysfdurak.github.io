@@ -1,0 +1,31 @@
+name: Depo vakası tutarlılığı
+# Uçtan uca vaka (SQL → Python → Power BI → İstatistik) dört depoya dağılmış durumda. Bu iş dört depoyu yan yana
+# çeker, üreteci geçici klasöre çalıştırıp kopyaları karşılaştırır ve bağlantıları denetler (denetim GH-036).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * 1'   # her pazartesi: kardeş depolarda elle yapılan değişiklik üreteçten sapmış mı
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tutarlilik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: ysfdurak.github.io }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-sql, path: kesit-sql }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-python, path: kesit-python }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-powerbi, path: kesit-powerbi }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-istatistik, path: kesit-istatistik }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - name: Üreteç çıktısı = depolardaki kopya, bağlantılar çalışıyor
+        run: python3 ysfdurak.github.io/vaka/depo-kaynak/tutarlilik.py "$GITHUB_WORKSPACE"
