@@ -25,6 +25,8 @@ jobs:
         with: { repository: ysfdurak/kesit-powerbi, path: kesit-powerbi }
       - uses: actions/checkout@v7
         with: { repository: ysfdurak/kesit-istatistik, path: kesit-istatistik }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-excel, path: kesit-excel }
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
       - name: Üreteç çıktısı = depolardaki kopya, bağlantılar çalışıyor
