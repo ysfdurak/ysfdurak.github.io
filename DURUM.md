@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihleri sürüm notlarında / commit geçmişinde |
-| **Son doğrulama** | 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-08 · telefonda (dokunmatik) yol ve vaka bağlantıları en az 44 px dokunma hedefi; 390 px'te yatay taşma yok · önceki: 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
 | **Test** | Depo vakası tutarlılık ve bağlantı denetimi (`vaka-tutarlilik.yml`) |
 | **Demo** | https://ysfdurak.github.io/ |
 | **Yayın** | GitHub Pages |
