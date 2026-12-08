@@ -18,7 +18,7 @@ Evet; kendi çıktınla devam edebiliyorsun. Çıktında gereken sütun eksikse 
 Ne gözlendi, hedef karşılandı mı ve fark nedensellik mi: üç ayrı soru. Kararını yazmadan uzman değerlendirmesi açılmıyor.
 
 **6. Kaç içerik var?**
-Kesit SQL'de 295 ders, 1.944 alıştırma, 578 pratik görevi, altı SQL türü ve 21 öğrenme yolu.
+Kesit SQL'de 296 ders, 2.006 alıştırma, 602 pratik görevi, altı SQL türü ve 21 öğrenme yolu.
 
 **7. Tutarlılığı nasıl koruyorsun?**
 Sürüm bildirimi dosya özetleriyle tutuluyor; CI özetler ve 'kaynak' dalındaki kopya main ile aynı değilse duruyor (kopya bir kez bayatlamıştı).
