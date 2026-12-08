@@ -124,7 +124,7 @@ def sayfa(adim, baslik, aciklama, govde, betik, ek_bas=""):
         f"<b>{a}</b>{g}<span class=\"durum ok\"></span></a></li>"
         for k, a, g, y in ADIMLAR
     )
-    return f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return _csp_ozetli(f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{i + 1}. adım · {baslik} | Depo vakası | Kesit</title>
 <meta name="description" content="{aciklama}">
 <link rel="canonical" href="https://ysfdurak.github.io{yol}">
@@ -142,4 +142,21 @@ def sayfa(adim, baslik, aciklama, govde, betik, ek_bas=""):
 <script>{JS_ORTAK}</script>
 <script>{betik}</script>
 </body></html>
-"""
+""")
+
+
+def _csp_ozetli(html):
+    """Satır içi betiklerin SHA-256 özetini script-src'ye yazar; 'unsafe-inline' kalmaz (Aralık 2026 portföy taraması).
+    Satır içi olay işleyicisi (onclick=) bu politikayla çalışmaz: varsa üretim durur."""
+    import base64, hashlib, re
+    ozet = []
+    for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/(?:ld\+)?json")[^>]*>([\s\S]*?)</script>', html):
+        o = "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'"
+        if o not in ozet:
+            ozet.append(o)
+    isl = re.search(r'<[^>]+\son[a-z]+="', html)
+    if isl:
+        raise SystemExit("satır içi olay işleyicisi CSP ile çalışmaz: " + html[isl.start():isl.start() + 80])
+    yeni = html.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' " + " ".join(ozet) + ";", 1)
+    assert "script-src 'self' 'unsafe-inline'" not in yeni
+    return yeni
