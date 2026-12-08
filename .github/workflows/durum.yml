@@ -16,3 +16,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node tools/durum-kontrol.mjs
+      # CSP: satır içi betikler özetle izinli; betik değişip özet eskirse durur (Aralık 2026)
+      - run: node tools/csp-ozet.mjs index.html vaka/index.html projeler/teslimat/index.html projeler/teslimat/kaynak/rapor/index.html
