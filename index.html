@@ -147,6 +147,7 @@ footer a{font-weight:600}
 document.querySelectorAll('.app').forEach(function(a){try{var o=JSON.parse(localStorage.getItem('kesit.ozet.'+a.dataset.k)||'null');if(o&&o.bitti>0&&o.toplam>0){a.querySelector('.prog').textContent=o.bitti+' / '+o.toplam+' ders tamam';a.querySelector('.go').textContent='Kaldığın yerden devam et →'}}catch(e){}});
 </script>
 <script src="/en-tour.js" defer></script>
+<script src="/geri-bildirim.js" defer data-proje="Kesit" data-depo="ysfdurak/ysfdurak.github.io"></script>
 <script>try{var vk=JSON.parse(localStorage.getItem('kesit.vaka.depo')||'{}'),u={sql:'/kesit-sql/vaka/depo/',python:'/kesit-python/vaka/depo/',pbi:'/kesit-powerbi/vaka/depo/',istatistik:'/kesit-istatistik/vaka/depo/'},n=0,nx=null;['sql','python','pbi','istatistik'].forEach(function(k){if(vk[k]&&vk[k].tamam){n++;document.querySelector('[data-v="'+k+'"]').textContent='✓ çözüldü'}else if(!nx)nx=k});if(n){var g=document.getElementById('vakaGo'),gu=document.getElementById('vakaGoUst');g.textContent=n===4?'Vaka tamamlandı · yeniden çöz →':'Kaldığın yerden devam et ('+n+'/4) →';gu.textContent=n===4?'Depo vakasını yeniden çöz →':'Kaldığım adıma git ('+n+'/4) →';if(nx){g.href=u[nx];gu.href=u[nx]}}
 /* Kaldığın yer ve kendi çıktın (dış inceleme, Kasım 2026): ertesi gün dönen kişi hangi adımda kaldığını, hangi veriyle
    çözdüğünü ve kendi SQL çıktısının nerede saklandığını tek bakışta görür. Dört uygulama aynı alan adında olduğu için
