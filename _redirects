@@ -1,0 +1,15 @@
+/sql /sql/ 301
+/powerbi /powerbi/ 301
+/python /python/ 301
+/istatistik /istatistik/ 301
+/excel /excel/ 301
+/kesit-sql/* /sql/:splat 301
+/kesit-sql /sql/ 301
+/kesit-powerbi/* /powerbi/:splat 301
+/kesit-powerbi /powerbi/ 301
+/kesit-python/* /python/:splat 301
+/kesit-python /python/ 301
+/kesit-istatistik/* /istatistik/:splat 301
+/kesit-istatistik /istatistik/ 301
+/kesit-excel/* /excel/:splat 301
+/kesit-excel /excel/ 301
