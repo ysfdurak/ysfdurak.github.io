@@ -1,6 +1,6 @@
 # Geç teslimat puanı ne kadar bozuyor, önce neyi denemeli?
 
-Gerçek bir e-ticaret verisiyle (Olist, Brezilya) uçtan uca operasyon analizi. **[Raporu oku](https://ysfdurak.github.io/projeler/teslimat/)**
+Gerçek bir e-ticaret verisiyle (Olist, Brezilya) uçtan uca operasyon analizi. **[Raporu oku](https://kesit.ysfdurak.com/projeler/teslimat/)**
 
 ## Sonuç
 Ocak 2017 - Ağustos 2018 arası 96.183 teslim edilmiş sipariş:

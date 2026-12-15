@@ -1,10 +1,10 @@
 """Dört adım sayfasının ortak parçaları: stil, başlık, adım çubuğu ve ilerleme kaydı (localStorage)."""
 
 ADIMLAR = [
-    ("sql", "SQL", "Veriyi hazırla", "/kesit-sql/vaka/depo/"),
-    ("python", "Python", "Veriyi denetle", "/kesit-python/vaka/depo/"),
-    ("pbi", "Power BI", "Panoda göster", "/kesit-powerbi/vaka/depo/"),
-    ("istatistik", "İstatistik", "Karar sınırını açıkla", "/kesit-istatistik/vaka/depo/"),
+    ("sql", "SQL", "Veriyi hazırla", "/sql/vaka/depo/"),
+    ("python", "Python", "Veriyi denetle", "/python/vaka/depo/"),
+    ("pbi", "Power BI", "Panoda göster", "/powerbi/vaka/depo/"),
+    ("istatistik", "İstatistik", "Karar sınırını açıkla", "/istatistik/vaka/depo/"),
 ]
 RENK = {"sql": "#B3261E", "python": "#2A56B5", "pbi": "#7A5600", "istatistik": "#136B49"}
 
@@ -78,7 +78,7 @@ footer.vk-f{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;fo
 @media (max-width:760px){.vk-adim{grid-template-columns:repeat(2,minmax(0,1fr))}.vk-iki{grid-template-columns:minmax(0,1fr)}.vk-kart{grid-template-columns:repeat(2,minmax(0,1fr))}.vk-w{padding:0 14px 40px}}
 """
 
-# İlerleme: aynı alan adında (ysfdurak.github.io) dört uygulama ortak localStorage kullanır.
+# İlerleme: aynı alan adında (kesit.ysfdurak.com) dört uygulama ortak localStorage kullanır.
 JS_ORTAK = r"""
 const VK_KEY='kesit.vaka.depo';
 const vkOku=()=>{try{return JSON.parse(localStorage.getItem(VK_KEY)||'{}')||{}}catch(e){return {}}};
@@ -105,8 +105,8 @@ function vkKaynak(el,ornek,degisti){
       +'<p class="vk-kay '+sec+'" role="status"><b>Kullanılan veri:</b> '+(sec==='kendi'
         ?'senin 1. adım (SQL) çıktın · '+vkSay(n)+' satır · '+vkEsc(new Date(kendi.at).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}))+' kaydı.'
         :'örnek veri, yani 1. adımın beklenen çıktısı · '+vkSay(n)+' satır. Bu adımda göreceğin sonuçlar senin SQL çalışmana ait değil.')+'</p>'
-      +(!kendi?'<p class="vk-not">Kendi çıktınla devam etmek için önce <a href="/kesit-sql/vaka/depo/">1. adımı</a> çöz; temiz tablon bu tarayıcıda saklanır.</p>'
-        :eksik.length?'<p class="vk-not'+(uyar?' vk-uyar':'')+'" id="kaynakEksik"'+(uyar?' role="alert"':'')+'>Kaydedilen SQL çıktında şu sütunlar yok: <b>'+eksik.map(vkEsc).join(', ')+'</b>. Bu adım bu sütunlarla çalışır; bu yüzden örnek veri seçili. <a href="/kesit-sql/vaka/depo/">1. adıma dön ve görünüme bu sütunları ekle →</a></p>':'');
+      +(!kendi?'<p class="vk-not">Kendi çıktınla devam etmek için önce <a href="/sql/vaka/depo/">1. adımı</a> çöz; temiz tablon bu tarayıcıda saklanır.</p>'
+        :eksik.length?'<p class="vk-not'+(uyar?' vk-uyar':'')+'" id="kaynakEksik"'+(uyar?' role="alert"':'')+'>Kaydedilen SQL çıktında şu sütunlar yok: <b>'+eksik.map(vkEsc).join(', ')+'</b>. Bu adım bu sütunlarla çalışır; bu yüzden örnek veri seçili. <a href="/sql/vaka/depo/">1. adıma dön ve görünüme bu sütunları ekle →</a></p>':'');
     el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;
       // Eksik sütunlu çıktı seçilemez: neden ve SQL adımına dönüş bağlantısı vurgulanır.
       if(b.dataset.k==='kendi'&&eksik.length){uyar=true;ciz();const n=el.querySelector('#kaynakEksik a');if(n)n.focus();return;}
@@ -124,11 +124,11 @@ def sayfa(adim, baslik, aciklama, govde, betik, ek_bas=""):
         f"<b>{a}</b>{g}<span class=\"durum ok\"></span></a></li>"
         for k, a, g, y in ADIMLAR
     )
-    return _csp_ozetli(f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return _csp_ozetli(f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{i + 1}. adım · {baslik} | Depo vakası | Kesit</title>
 <meta name="description" content="{aciklama}">
-<link rel="canonical" href="https://ysfdurak.github.io{yol}">
-<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit"><meta property="og:title" content="Depo vakası · {i + 1}. adım: {baslik}"><meta property="og:description" content="{aciklama}"><meta property="og:image" content="https://ysfdurak.github.io/og.png">
+<link rel="canonical" href="https://kesit.ysfdurak.com{yol}">
+<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit"><meta property="og:title" content="Depo vakası · {i + 1}. adım: {baslik}"><meta property="og:description" content="{aciklama}"><meta property="og:image" content="https://kesit.ysfdurak.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css">
 <style>{CSS}</style>{ek_bas}
 </head><body style="--c:{RENK[adim]};--pc:{RENK[ADIMLAR[i - 1][0]] if i else RENK[adim]}"><a class="vk-skip" href="#icerik">İçeriğe geç</a>

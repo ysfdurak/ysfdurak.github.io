@@ -3,7 +3,7 @@
 Kullanım (depolar yan yana klonlu):  python3 tutarlilik.py [kök-klasör]
 1) sayfalar.py geçici klasöre çalıştırılır; çıkan index.html, beklenen.json ve dax.js dört depodaki dosyalarla
    bayt bayt karşılaştırılır. Fark varsa hangi depoda hangi dosyanın eskidiği yazılır.
-2) Ana sayfa ve dört vaka sayfasındaki site içi bağlantılar (/kesit-…/ ve göreli ../) kardeş depolardaki dosyaya
+2) Ana sayfa ve dört vaka sayfasındaki site içi bağlantılar (/sql/… ve göreli ../) kardeş depolardaki dosyaya
    çözülür; bulunamayan hedef hata sayılır.
 3) Dört sayfa aynı localStorage anahtarlarını ve aynı adım sırasını kullanır.
 """
@@ -13,6 +13,8 @@ from pathlib import Path
 K = Path(__file__).resolve().parent
 KOK = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else K.parents[2]
 DEPO = {"sql": "kesit-sql", "python": "kesit-python", "pbi": "kesit-powerbi", "istatistik": "kesit-istatistik"}
+# Yayın yolu → depo (kesit.ysfdurak.com/sql/ = kesit-sql)
+YOL = {d.removeprefix("kesit-"): d for d in [*DEPO.values(), "kesit-excel"]}
 SITE = KOK / "ysfdurak.github.io"
 hata = []
 
@@ -39,7 +41,7 @@ def coz(href, sayfa_yolu):
         return SITE
     if href.startswith("/"):
         parca = href.strip("/").split("/", 1)
-        depo = parca[0]
+        depo = YOL.get(parca[0], parca[0])
         yol = (KOK / depo) if (KOK / depo).is_dir() else None
         if yol is None:
             return SITE / href.strip("/")  # site deposunun kendi klasörü (/vaka/ vb.)
