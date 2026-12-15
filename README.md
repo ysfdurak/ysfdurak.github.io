@@ -1,6 +1,6 @@
 # Kesit
 
-SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan tarayıcıda öğreten ücretsiz uygulamaların ana sayfası: https://ysfdurak.github.io/
+SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan tarayıcıda öğreten ücretsiz uygulamaların ana sayfası: https://kesit.ysfdurak.com/
 
 - [Kesit SQL](https://github.com/ysfdurak/kesit-sql)
 - [Kesit Power BI](https://github.com/ysfdurak/kesit-powerbi)

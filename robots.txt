@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ysfdurak.github.io/sitemap.xml
+Sitemap: https://kesit.ysfdurak.com/sitemap.xml

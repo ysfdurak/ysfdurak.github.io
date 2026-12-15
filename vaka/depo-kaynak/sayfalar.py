@@ -109,7 +109,7 @@ sql_govde = f"""<p class="vk-l">Anadolu Market Gebze deposunda Ekim'de raf düze
 {OZET_TABLO}
 </details>
 <p class="vk-not">Bu adımı çözünce <code>toplama_temiz</code> tablon bu tarayıcıda saklanır. 2. adımda “Kendi çıktımla devam et” ya da “Örnek veriyle dene” seçeneğinden birini seçersin; hangi veriyle çalıştığın orada yazar.</p>
-<div class="vk-son"><button id="indir">toplama_temiz.csv indir</button><a class="vk-go" href="/kesit-python/vaka/depo/">2. adım: Python ile denetle →</a></div></section>"""
+<div class="vk-son"><button id="indir">toplama_temiz.csv indir</button><a class="vk-go" href="/python/vaka/depo/">2. adım: Python ile denetle →</a></div></section>"""
 
 sql_betik = (
     "const HAM="
@@ -220,7 +220,7 @@ py_govde = f"""<p class="vk-l">1. adımda SQL, ham kayıtları {tr(E["temiz"], 0
 <h3>Vardiya içi ortalama süre (sn)</h3><div class="vk-tw"><table><thead><tr><th>vardiya</th><th class="n">eski</th><th class="n">yeni</th><th class="n">fark</th></tr></thead><tbody>{"".join(f'<tr><td>{v}</td><td class="n">{tr(VO[v]["eski"])}</td><td class="n">{tr(VO[v]["yeni"])}</td><td class="n">{tr(VO[v]["eski"] - VO[v]["yeni"])}</td></tr>' for v in ("Gündüz", "Gece"))}</tbody></table></div>
 <h3>Grup özeti (sonraki adımların girdisi)</h3><div class="vk-tw"><table><thead><tr><th>duzen</th><th class="n">count</th><th class="n">mean</th><th class="n">std</th></tr></thead><tbody>{"".join(f'<tr><td>{d}</td><td class="n">{tr(GRUP[d]["count"], 0)}</td><td class="n">{tr(GRUP[d]["mean"], 3)}</td><td class="n">{tr(GRUP[d]["std"], 3)}</td></tr>' for d in ("eski", "yeni"))}</tbody></table></div>
 <p><b>Yorum:</b> Temizlik tamam. Vardiya karışımı iki dönemde aynı (%60 gündüz), yani fark vardiya değişikliğinden gelmiyor. Yeni düzen iki vardiyada da daha hızlı. Veri panoya ve teste hazır.</p>
-<div class="vk-son"><span class="vk-not">Panoda bu {tr(E["temiz"], 0)} satır ve ortalamalar kullanılacak.</span><a class="vk-go" href="/kesit-powerbi/vaka/depo/">3. adım: Power BI'da göster →</a></div></section>"""
+<div class="vk-son"><span class="vk-not">Panoda bu {tr(E["temiz"], 0)} satır ve ortalamalar kullanılacak.</span><a class="vk-go" href="/powerbi/vaka/depo/">3. adım: Power BI'da göster →</a></div></section>"""
 
 py_betik = (
     "const CSV="
@@ -312,7 +312,7 @@ pbi_govde = f"""<p class="vk-l">Veri denetimden geçti. Şimdi operasyon ekibini
 <div class="vk-kart"><div><span>Eski ort.</span><b>{tr(OL["Eski Ort"])} sn</b></div><div><span>Yeni ort.</span><b>{tr(OL["Yeni Ort"])} sn</b></div><div><span>Kazanç</span><b>{tr(OL["Kazanc sn"])} sn</b></div><div><span>Kazanç %</span><b>%{tr(OL["Kazanc %"] * 100)}</b></div></div>
 <div class="vk-tw"><table><thead><tr><th>bölge</th><th class="n">Eski Ort</th><th class="n">Yeni Ort</th><th class="n">Kazanc sn</th></tr></thead><tbody>{"".join(f'<tr><td>{b}</td><td class="n">{tr(v["Eski Ort"])}</td><td class="n">{tr(v["Yeni Ort"])}</td><td class="n">{tr(v["Kazanc sn"])}</td></tr>' for b, v in PBI["bolge"].items())}</tbody></table></div>
 <p><b>Panonun söylediği:</b> Yeni düzen satır başına ortalama {tr(OL["Kazanc sn"])} sn (%{tr(OL["Kazanc %"] * 100, 1)}) kazandırıyor; bütün bölgelerde kazanç 4 sn çizgisinin altında. <b>Panonun söyleyemediği:</b> Bu {tr(OL["Kazanc sn"])} sn gerçek bir etki mi, yoksa iki aylık rastlantı mı? Bunu 4. adım cevaplar.</p>
-<div class="vk-son"><button id="indir">toplama_temiz.csv indir</button><a class="vk-go" href="/kesit-istatistik/vaka/depo/">4. adım: İstatistikle karar sınırını açıkla →</a></div></section>"""
+<div class="vk-son"><button id="indir">toplama_temiz.csv indir</button><a class="vk-go" href="/istatistik/vaka/depo/">4. adım: İstatistikle karar sınırını açıkla →</a></div></section>"""
 PBI_CSS = "<style>.olculer{display:grid;gap:8px}.olcu label{display:block;font-size:.9rem;margin-bottom:2px}.olcu .hata{display:block;color:var(--bad);font-size:.85rem}#grafik svg{width:100%;height:auto;display:block}</style>"
 pbi_betik = (
     "const CSV="

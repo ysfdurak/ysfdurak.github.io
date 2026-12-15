@@ -6,10 +6,10 @@ Kesit'in dört uygulamasını tek bir iş sorusunda birleştiren vakanın verisi
 
 | Adım | Sayfa | Ne yapılır | Motor | CI denetimi |
 |---|---|---|---|---|
-| 1 SQL | `/kesit-sql/vaka/depo/` | 2.425 ham satırı `toplama_temiz` görünümüne indir (18 boş, 20 aralık dışı, 25 çift okutma, 70 yazım farkı), düzene göre özetle | sql.js (`vendor/sql-asm.js`) | `kesit-sql/tests/vaka-depo.cjs` |
-| 2 Python | `/kesit-python/vaka/depo/` | 2.362 temiz satırı pandas ile denetle: temizlik, vardiya karışımı (%60/%40 iki dönemde aynı), vardiya içi fark | Pyodide (`pyworker.js`) | `kesit-python/tests/vaka_depo.py` |
-| 3 Power BI | `/kesit-powerbi/vaka/depo/` | `Kazanc sn` ve `Kazanc %` ölçülerini yaz; kartlar, bölge grafiği, vardiya matrisi | Kesit DAX motoru (`vaka/depo/dax.js`, `kesit.js` kopyası) | `kesit-powerbi/tests/vaka-depo.cjs` |
-| 4 İstatistik | `/kesit-istatistik/vaka/depo/` | Welch t-testi, güven aralığı, eşikle karşılaştırma | `docs/analysis-engine.js` (tP, tInv) | `kesit-istatistik/verify-vaka.cjs` |
+| 1 SQL | `/sql/vaka/depo/` | 2.425 ham satırı `toplama_temiz` görünümüne indir (18 boş, 20 aralık dışı, 25 çift okutma, 70 yazım farkı), düzene göre özetle | sql.js (`vendor/sql-asm.js`) | `kesit-sql/tests/vaka-depo.cjs` |
+| 2 Python | `/python/vaka/depo/` | 2.362 temiz satırı pandas ile denetle: temizlik, vardiya karışımı (%60/%40 iki dönemde aynı), vardiya içi fark | Pyodide (`pyworker.js`) | `kesit-python/tests/vaka_depo.py` |
+| 3 Power BI | `/powerbi/vaka/depo/` | `Kazanc sn` ve `Kazanc %` ölçülerini yaz; kartlar, bölge grafiği, vardiya matrisi | Kesit DAX motoru (`vaka/depo/dax.js`, `kesit.js` kopyası) | `kesit-powerbi/tests/vaka-depo.cjs` |
+| 4 İstatistik | `/istatistik/vaka/depo/` | Welch t-testi, güven aralığı, eşikle karşılaştırma | `docs/analysis-engine.js` (tP, tInv) | `kesit-istatistik/verify-vaka.cjs` |
 
 **Beklenen sonuç:** eski 42,44 sn, yeni 41,17 sn, kazanç 1,26 sn (%2,98). Welch t = 2,11, p = 0,035; %95 güven aralığı 0,09–2,44 sn. İstatistiksel fark var, ama üst sınır 4 sn eşiğinin altında: **operasyonel olarak yeterli değil.** 4 sn'lik farkı %80 güçle görmek için grup başına yaklaşık 210 satır yeterdi; sorun örneklem değil, farkın küçüklüğü.
 
