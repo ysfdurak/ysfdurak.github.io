@@ -1,15 +1,16 @@
 # Kesit
 
-SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan tarayıcıda öğreten ücretsiz uygulamaların ana sayfası: https://kesit.ysfdurak.com/
+Excel, SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan tarayıcıda öğreten ücretsiz uygulamaların ana sayfası: https://kesit.ysfdurak.com/
 
 - [Kesit SQL](https://github.com/ysfdurak/kesit-sql)
 - [Kesit Power BI](https://github.com/ysfdurak/kesit-powerbi)
 - [Kesit Python](https://github.com/ysfdurak/kesit-python)
 - [Kesit İstatistik](https://github.com/ysfdurak/kesit-istatistik)
+- [Kesit Excel](https://github.com/ysfdurak/kesit-excel)
 
 **Uçtan uca vaka:** ana sayfadaki "Bir depo vakasını baştan sona çöz" bölümü dört uygulamayı tek bir depo sorusunda birleştirir (SQL → Python → Power BI → İstatistik). Veri, beklenen sonuçlar ve sayfa üreteci: [vaka/depo-kaynak](vaka/depo-kaynak/README.md).
 
-Tek sayfalık statik site; derleme adımı yoktur. Yazı tipleri SIL Open Font License ile dağıtılır (`vendor/fonts`).
+Tek sayfalık statik site; `main` dalından Cloudflare Workers'ta yayınlanır. GitHub Pages eski adresten yönlendirme ve ilerleme aktarımı için açık kalır. Yazı tipleri SIL Open Font License ile dağıtılır (`vendor/fonts`).
 
 
 **Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md).

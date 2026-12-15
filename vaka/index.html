@@ -12,7 +12,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Kesit">
 <meta property="og:title" content="Kesit vaka notu: kararlar, ölçümler ve yanlış gidenler">
-<meta property="og:description" content="Üç Türkçe eğitim uygulamasının ürün sahibi gözüyle kısa hikâyesi.">
+<meta property="og:description" content="Beş Türkçe eğitim uygulamasının ürün sahibi gözüyle kısa hikâyesi.">
 <meta property="og:image" content="https://kesit.ysfdurak.com/og.png">
 <meta property="og:url" content="https://kesit.ysfdurak.com/vaka/">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,10 +54,11 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 <span class="eyebrow">Vaka notu</span>
 <h1>Kendim için başlayan bir çalışma ürüne nasıl dönüştü?</h1>
 <p class="lead">Yusuf Durak. Kesit'in ürün sahibi olarak verdiğim kararlar, yapay zekâyla çalışma biçimim, yanlış gidenler ve hâlâ bilmediklerim.</p>
+<p class="lead" style="font-size:.95rem">Son güncelleme: 15 Aralık 2026</p>
 </div>
 
 <h2>Sorun</h2>
-<p>SQL, Power BI ve Python'ı kendi işimde daha iyi kullanmak için çalışma uygulamaları yapmaya başladım. Sonra asıl boşluğu gördüm: Türkçe, kurulum istemeyen, yazdığını anında denetleyen ve bir işe göre sıralanmış kaynak bulmak zordu. Kapsamı bu boşluğa göre genişlettim.</p>
+<p>SQL, Power BI ve Python'ı kendi işimde daha iyi kullanmak için çalışma uygulamaları yapmaya başladım. Sonra asıl boşluğu gördüm: Türkçe, kurulum istemeyen, yazdığını anında denetleyen ve bir işe göre sıralanmış kaynak bulmak zordu. Kapsamı bu boşluğa göre genişlettim. İlk sürüm SQL, Power BI ve Python ile çıktı; istatistik ve Excel uygulamaları sonradan eklendi.</p>
 
 <h2>Benim rolüm, yapay zekânın rolü</h2>
 <p>Kodu ve içeriğin büyük kısmını yapay zekâ (Claude) üretti. Bunu gizlemiyorum. Ben ürün sahibi olarak ne yapılacağına, neyin yeterince iyi olduğuna ve neyin yayına çıkmayacağına karar verdim: kapsam, roller, adlandırma, öncelik ve kabul. Bu yüzden her kodun satırını yazmış gibi değil, ürünün kararlarını savunan biri olarak konuşurum.</p>
@@ -65,32 +66,34 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 <h2>Öne çıkan kararlar</h2>
 <div class="tw"><table>
 <tr><th>Karar</th><th>Neden</th></tr>
-<tr><td>Üç ayrı uygulama, tek aile</td><td>Her biri farklı bir motor kullanıyor. Birleştirmek hem açılışı ağırlaştırır hem de birindeki hatayı diğerine taşır. Ortak adlandırma ve aile bağlantıları tek ürün hissi veriyor.</td></tr>
+<tr><td>Beş ayrı uygulama, tek aile</td><td>Her biri farklı bir motor kullanıyor. Birleştirmek hem açılışı ağırlaştırır hem de birindeki hatayı diğerine taşır. Ortak adlandırma ve aile bağlantıları tek ürün hissi veriyor.</td></tr>
 <tr><td>Ticari model yerine ücretsiz portföy</td><td>Ticari seçenekleri değerlendirdim, portföy olarak tutmayı seçtim. Sonuç: ücret ve hesap yok, kişisel veri toplanmıyor, ilerleme kullanıcının tarayıcısında kalıyor.</td></tr>
 <tr><td>Adı değiştirmek</td><td>"Patika" adı var olan bir eğitim platformuyla çakışıyordu. Kesit'e geçtim. Gerçek bir bankaya benzeyen örnek şirket adını da değiştirdim.</td></tr>
 <tr><td>Yayını geciktirmek</td><td>"Bir hafta geç çıksın, ürün iyi çıksın" dedim. Denetimlerden sonra öncelik yeni içerik değil; hatalar, ders sırası ve yanıltıcı adlar oldu.</td></tr>
 <tr><td>Sektörün dilini kullanmak</td><td>Türkçe çeviri doğru olsa da işte Measure, Agile ya da UAT denir. Bir öğrenci mülakatta ve ilanda karşılaşacağı adı öğrenmeli. Bu yüzden örneğin "Ölçü Laboratuvarı" Measure Lab oldu; Power BI'da rapor ile dashboard ayrımına uyuldu.</td></tr>
 <tr><td>BT iş analisti yolu</td><td>Yollara baktığımda eksik gördüm. Mevcut dersleri yeniden sıralamak daha hızlıydı; ben çekirdek işi (gereksinim, kabul kriteri, UAT) tek senaryoyla anlatan yeni dersleri içeren seçeneği seçtim.</td></tr>
+<tr><td>Depo vakasında kendi çıktınla devam</td><td>SQL, Python, Power BI ve İstatistik tek bir depo sorusunda birleşiyor. Gerçekçi olsun diye her adım öncekinin çıktısıyla sürebiliyor. Bedeli: çıktında gereken sütun yoksa ilk adıma dönmen gerekiyor.</td></tr>
 </table></div>
 
 <h2>Ölçtüklerim</h2>
 <p>Henüz bir kullanım başarısı ölçmedim. Ölçebildiğim şey, ürünün söylediğini yapıp yapmadığı:</p>
 <div class="tw"><table>
 <tr><th>Ölçüm</th><th>Sonuç</th></tr>
-<tr><td>Gerçek PostgreSQL'de SQL çözümleri</td><td>SQL yazdıran görevlerde 1.717 çözümün 1.710'u tarayıcıdaki motorla aynı sonucu verdi. 7 fark biliniyor ve kayıtlı.</td></tr>
-<tr><td>SQL ders ve alıştırma çalıştırması</td><td>10.126 çalıştırma, hata yok. 615 kod kutusu 2.735 kez çalıştı, hata yok.</td></tr>
-<tr><td>Python</td><td>4.731 kontrol geçti. 1.212 örnek koddan yalnızca biri hata veriyor; o da hata okumayı öğreten bilerek hatalı örnek.</td></tr>
-<tr><td>Power BI</td><td>443 DAX alıştırması, 24 örnek rapor ve 5 vaka paketi denetlendi, sorun çıkmadı. Bu denetim gerçek Power BI ile değil, tarayıcıdaki benzetim motoruyla yapıldı.</td></tr>
-<tr><td>Arayüzden çözüm</td><td>Rastgele seçilen 96 SQL ve 100 Power BI alıştırması tarayıcıda çözüldü, başarısız olan yok. Denenen yanlış cevaplar da reddedildi.</td></tr>
+<tr><td>SQL çözümleri gerçek sunucularda</td><td>Tarayıcıdaki motorla aynı sonucu veren çözüm: PostgreSQL 15'te 1.738'in 1.738'i, MySQL 9.7'de 1.726'nın 1.726'sı, Oracle 23.26'da 1.773'ün 1.772'si, SQL Server 2019'da 1.917'nin 1.865'i. SQL Server'daki farklar sunucu ortamından, sürümden ve test düzeneğinden kaynaklanıyor.</td></tr>
+<tr><td>Power BI, gerçek Desktop'la</td><td>Derslerdeki ve araçlardaki 1.112 ölçü ve 237 sorgu, beş vaka paketindeki 187 ölçü ve 207 Power Query sorgusu Power BI Desktop'la karşılaştırıldı; bulunan farklara göre motor düzeltildi, kalanlar kayıtlı. Desktop çalışma paketinin 15 kontrol değerinin hepsi tuttu.</td></tr>
+<tr><td>Python</td><td>Alıştırma çözümleri gerçek Python'da otomatik testlerle denetleniyor. Kasım 2026 denetiminde 4.731 kontrol geçti; 1.212 örnek koddan yalnızca biri hata verdi, o da hata okumayı öğreten bilerek hatalı örnek.</td></tr>
+<tr><td>İstatistik</td><td>Ders içi hesaplayıcılar SciPy referanslarıyla, vaka sonuçları pandas, SciPy ve statsmodels ile üretilen değerlerle karşılaştırılıyor.</td></tr>
+<tr><td>Excel</td><td>607 alıştırmanın çözümü denetçiden geçiyor. 223 formül LibreOffice'te hesaplanıp motorla karşılaştırılıyor. Gerçek Excel'de bir örneklem denendi; bulunan iki fark ders metnine ve makro yorumuna işlendi.</td></tr>
+<tr><td>Arayüzden çözüm</td><td>Kasım 2026'da rastgele seçilen 96 SQL ve 100 Power BI alıştırması tarayıcıda çözüldü, başarısız olan yok. Denenen yanlış cevaplar da reddedildi.</td></tr>
 <tr><td>Veri tutarlılığı</td><td>Uçaklarda ışınlanma 2.362'den 0'a, bisikletlerde 114.509'dan 0'a indi.</td></tr>
-<tr><td>Kapsam</td><td>SQL 296 ders ve 2.006 alıştırma. Power BI 160 ders ve 1.450 alıştırma. Python 158 ders ve 3.275 alıştırma.</td></tr>
+<tr><td>Kapsam</td><td>SQL 296 ders ve 2.009 alıştırma. Power BI 160 ders ve 1.450 alıştırma. Python 158 ders ve 3.275 alıştırma. İstatistik 120 ders ve 360 veri görevi. Excel 167 ders ve 607 alıştırma.</td></tr>
 </table></div>
 
 <h2>Yanlış gidenler</h2>
 <ul>
 <li><b>Sayı, kalite demek değildi.</b> Denetim, Python kurulum dersindeki 11 kod görevinin hepsinin metin ayrıştırma olduğunu gösterdi; dersin konusuyla ilgileri yoktu. Alıştırma sayısı büyürken bu tür dolgu görünmez kalmıştı.</li>
 <li><b>Düzeltme yeni hata getirdi.</b> Ad değişikliği iki sınav sorusunun doğru cevabını yok etti. Terimlere İngilizce ekleyen özellik "istemci (prompt)" gibi yanlış eşleşmeler üretti. Testler ikisini de görmedi, işi yapmamış ayrı bir yapay zekâ incelemesi buldu. Şimdi ikisi için ayrı denetim var.</li>
-<li><b>İddiam fazla büyüktü.</b> "Altı SQL programında test edildi" diyordum. Oysa bu, SQLite üzerinde çalışan bir taklit katmanıydı ve gerçek PostgreSQL'de bazı çözümler hata veriyordu. Çözümleri düzelttim, metni de gerçeğe göre değiştirdim.</li>
+<li><b>İddiam fazla büyüktü.</b> "Altı SQL programında test edildi" diyordum. Oysa bu, SQLite üzerinde çalışan bir taklit katmanıydı ve gerçek PostgreSQL'de bazı çözümler hata veriyordu. Çözümleri düzelttim, metni de gerçeğe göre değiştirdim. Sonra aynı çözümler gerçek SQL Server, PostgreSQL, MySQL ve Oracle'da da çalıştırıldı; sonuçlar yukarıdaki tabloda.</li>
 <li><b>Testler sahte cevabı görmedi.</b> 4 Kasım denetiminde eski SQL görevlerinde 1.807 denemeden 67'si sabit değer döndüren sahte sorguyla geçiyordu. 8 Kasım 2026 düzeltmesinde kayıtlı 67 geçiş kapatıldı; kaynak dalındaki üç ek görevle birlikte 70 hedefte 346 doğru/alternatif çözüm ve 146 sahte ya da eksik işlem kontrolü doğrulandı. Güncel kaynakta tam tarama: 1.835 deneme, sahte geçiş 0. Göreve özgü veri senaryoları, gerçek EXPLAIN ve indeks kontrolleri eklendi. Bu tarama bütün olası yanlış SQL cevaplarının yokluğunu kanıtlamaz.</li>
 <li><b>Veri kurgusaldı ama fiziksel olarak da tutarsızdı.</b> Bisikletlerin %98,5'i önceki yolculuğunun bittiği istasyondan başlamıyordu, aynı uçak aynı anda iki uçuşta görünüyordu. Sorgular çalıştığı için testler bunu görmedi; denetim buldu. Atamayı yeniden yaptırdım ve fiziksel tutarlılığı ayrı bir denetime bağladım. Bedeli de yazıyor: boş konumlandırma uçuşları yolcu uçuşlarının %11'i kadar, yani gerçekçilik sınırında.</li>
 </ul>
@@ -98,8 +101,10 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 <h2>Sınırlar</h2>
 <div class="note">Denetimlerin hepsi otomatik testler ve yapay zekâ incelemeleriyle yapıldı. Gerçek kullanıcı testi ve alan uzmanı onayı henüz yok. Süre tahminleri ölçüm değil, tahmin.</div>
 <ul>
-<li>SQL Server, MySQL, Oracle ve BigQuery davranışı taklit katmanında; gerçek motorlarda denenmedi. PostgreSQL ayrıca gerçek motorda sınanıyor.</li>
-<li>Power BI vaka paketlerinin adımları gerçek Desktop ve Service üzerinde baştan sona uygulanmadı.</li>
+<li>Tarayıcıdaki SQL motoru SQLite'tır; diğer SQL türleri bir taklit katmanıyla çalışır. Çözümler gerçek sunucularda karşılaştırıldı, BigQuery ise gerçek ortamda henüz denenmedi.</li>
+<li>DAX, tarayıcıda Power BI'ı benzeten bir motorda çalışır; Microsoft'un motoru değildir. Vaka paketlerinin adımları gerçek Desktop ve Service üzerinde baştan sona uygulanmadı.</li>
+<li>Kesit Excel'in 0.7.0 ve sonrasında eklenen içeriği gerçek Excel'de henüz denenmedi.</li>
+<li>İstatistik anlatımlarını bir istatistik uzmanı henüz incelemedi.</li>
 <li>Bu bir okul ya da sertifika değil; verilen belge kendi beyanına dayanır.</li>
 </ul>
 
