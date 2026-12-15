@@ -6,10 +6,10 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihleri sürüm notlarında / commit geçmişinde |
-| **Son doğrulama** | 2026-12-08 · telefonda (dokunmatik) yol ve vaka bağlantıları en az 44 px dokunma hedefi; 390 px'te yatay taşma yok · önceki: 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-15 · yeni adrese geçiş: yönlendirme, ilerleme aktarımı ve çevrimdışı açılış Chrome'da denendi · önceki: 2026-12-08 · telefonda (dokunmatik) yol ve vaka bağlantıları en az 44 px dokunma hedefi; 390 px'te yatay taşma yok · önceki: 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
 | **Test** | Depo vakası tutarlılık ve bağlantı denetimi (`vaka-tutarlilik.yml`) |
-| **Demo** | https://ysfdurak.github.io/ |
-| **Yayın** | GitHub Pages |
+| **Demo** | https://kesit.ysfdurak.com/ |
+| **Yayın** | Cloudflare Workers (`wrangler.jsonc`), `main` dalından otomatik. GitHub Pages açık kalır: eski adresten yönlendirme ve ilerleme aktarımı (`tasima.js`) oradan çalışır |
 | **Bilinen sınır** | Vaka dört depoya dağılmış; kopyalar haftalık denetlenir. |
 | **Sonraki adım** | Belirli bir iş yok; haftalık güncellik taramasında gözden geçirilir. |
 
