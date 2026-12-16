@@ -31,3 +31,5 @@ jobs:
         with: { python-version: '3.12' }
       - name: Üreteç çıktısı = depolardaki kopya, bağlantılar çalışıyor
         run: python3 ysfdurak.github.io/vaka/depo-kaynak/tutarlilik.py "$GITHUB_WORKSPACE"
+      - name: Ana sayfa kart görselleri kaynak ekran görüntüleriyle güncel
+        run: python3 ysfdurak.github.io/tools/kart-gorseli.py "$GITHUB_WORKSPACE" --kontrol
