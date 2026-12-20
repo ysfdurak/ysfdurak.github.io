@@ -1,0 +1,30 @@
+# Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri): açılış telefonda, yavaş ağda düzen kaydırıyor mu (CLS ≤ 0,1),
+# ilk büyük içerik geç mi geliyor (LCP ≤ 2500 ms). Gece Lighthouse ölçümünün (ysfdurak.com istemci-performans.yml) PR'daki ön kapısı.
+name: Ekran testi
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ekran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Playwright
+        run: |
+          pip install --quiet playwright==1.*
+          python -m playwright install --with-deps chromium
+      - name: Açılış kayması ve LCP (tests/ekran/ekran.json)
+        run: |
+          (python3 -m http.server 8790 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8790/ && break; sleep 1; done
+          python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json
