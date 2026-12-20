@@ -1,0 +1,21 @@
+{
+ "_aciklama": "Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri; kopya değiştirilmez). 20 Aralık 2026'dan beri bu depoda yalnız açılış ölçümü (kayma: telefonda yavaş ağda CLS ve LCP) koşar; site statik tek sayfa. Yerelde: python3 -m http.server 8790 --bind 127.0.0.1; python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8790/ --ayar tests/ekran/ekran.json",
+ "diller": {
+  "tr": "",
+  "en": "?lang=en"
+ },
+ "kayma": {
+  "bekle": ".shot"
+ },
+ "yok": {
+  "esit": "Tanıtım sayfası: hesaplanan ya da iki ekranda tekrarlanan sayı yok; uygulamaların sayıları kendi depolarının ekran testinde.",
+  "dil": "Sayfa Türkçe; İngilizce yalnız tanıtım turu (en-tour.js) olarak gelir. Karşılaştırılacak iki dilli sayı ekranı yok.",
+  "gecersiz": "Giriş alanı yok.",
+  "taslak": "Yazı alanı yok.",
+  "rastgele": "Durum tutan iş akışı yok; sayfa Kesit uygulamalarının ilerleme özetini yalnız okur.",
+  "duzen": "Bu depoda yalnız açılış ölçümü koşar (ilk adım, 20 Aralık 2026). İlk ekranın telefon ve masaüstü görüntüsü her gün ysfdurak.com görsel fark testinde (gorsel-fark.yml) izlenir.",
+  "bos": "Form yok.",
+  "dosya": "İndirme (toplama_temiz.csv) yalnız Kesit SQL'de vakanın 1. adımı çözülmüşse çıkar; dosya Kesit SQL'in ürettiği tablonun aynısı, denetimi o depoda.",
+  "iki_sekme": "Sayfa ilerleme yazmaz: Kesit uygulamalarının özetlerini yalnız okur; tek yazdığı tanıtım turunun küçültülme tercihi (tek değer)."
+ }
+}
