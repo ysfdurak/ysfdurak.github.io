@@ -18,7 +18,7 @@ Evet; kendi çıktınla devam edebiliyorsun. Çıktında gereken sütun eksikse 
 Ne gözlendi, hedef karşılandı mı ve fark nedensellik mi: üç ayrı soru. Kararını yazmadan uzman değerlendirmesi açılmıyor.
 
 **6. Kaç içerik var?**
-Kesit SQL'de 296 ders, 2.009 alıştırma ve 602 pratik görevi var. Power BI 160 ders ve 1.450 alıştırma, Python 158 ders ve 3.275 alıştırma, İstatistik 120 ders ve 360 veri görevi, Excel 167 ders ve 607 alıştırma içeriyor.
+Kesit SQL'de 297 ders, 2.015 alıştırma ve 602 pratik görevi var. Power BI 161 ders ve 1.459 alıştırma, Python 159 ders ve 3.288 alıştırma, İstatistik 120 ders ve 360 veri görevi, Excel 167 ders ve 607 alıştırma içeriyor.
 
 **7. Tutarlılığı nasıl koruyorsun?**
 Sürüm bildirimi dosya özetleriyle tutuluyor; CI özetler ve 'kaynak' dalındaki kopya main ile aynı değilse duruyor (kopya bir kez bayatlamıştı).
