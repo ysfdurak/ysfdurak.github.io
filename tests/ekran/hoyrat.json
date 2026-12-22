@@ -1,0 +1,7 @@
+{
+ "_aciklama": "Hoyrat kullanıcı testi (tests/ekran/hoyrat.py). Tanıtım sayfasında yazı ve dosya alanı, kayıt açan düğme yok; yalnız rastgele hareket bölümü koşar.",
+ "diller": {"tr": ""},
+ "gorunum": [[390, 844]],
+ "bekle_ms": 600,
+ "duzen": [{"ad": "Tanıtım sayfası"}]
+}
