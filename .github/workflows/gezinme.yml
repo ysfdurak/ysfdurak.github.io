@@ -1,0 +1,32 @@
+name: Ortak gezinme
+# Altı depoyu tek adres altında açar; telefon boyutunda "‹ Kesit", Önceki/Sonraki, "Devam et" ve çevrimdışı açılışı dener.
+# PR'da koşmaz: kardeş depoların main dalını okur, birlikte değişen altı PR birleşmeden sonuç anlamlı değildir.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 5 * * 1'   # pazartesi 08:47 TR = 05:47 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gezinme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: ysfdurak.github.io }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-sql, path: kesit-sql }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-python, path: kesit-python }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-powerbi, path: kesit-powerbi }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-istatistik, path: kesit-istatistik }
+      - uses: actions/checkout@v7
+        with: { repository: ysfdurak/kesit-excel, path: kesit-excel }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - run: pip install --quiet playwright==1.* && python -m playwright install --with-deps chromium
+      - run: python3 ysfdurak.github.io/tests/gezinme/gezinme.py "$GITHUB_WORKSPACE"
