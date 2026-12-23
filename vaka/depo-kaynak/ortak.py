@@ -116,6 +116,12 @@ vkAdimlar();
 """
 
 
+# Sayı alanı olan sayfaya eklenir. 22 Aralık 2026'da yalnız üretilen sayfaya yazılmıştı, üreteç onu geri alırdı.
+JS_SAYI = r'''
+/* Sayı alanı odaktayken sayfa kaydırılınca tarayıcı değeri değiştirir; değer korunur (ortak kural: ysfdurak.com/sablonlar/ortak-cati/arayuz.mjs). */
+document.addEventListener('wheel',()=>{const a=document.activeElement;if(a&&a.type==='number')a.blur()},{passive:true,capture:true});'''
+
+
 def sayfa(adim, baslik, aciklama, govde, betik, ek_bas=""):
     i = [a[0] for a in ADIMLAR].index(adim)
     kod, ad, gorev, yol = ADIMLAR[i]
@@ -139,7 +145,7 @@ def sayfa(adim, baslik, aciklama, govde, betik, ek_bas=""):
 {govde}
 </main>
 <footer class="vk-f"><p>Anadolu Market ve Gebze deposu hayalidir; veri tohumlu bir üreteçle oluşturuldu. Beklenen sonuçlar SQLite, pandas ve SciPy ile ayrıca hesaplanıp bu sayfadaki motorla karşılaştırıldı. İlerlemen yalnız bu tarayıcıda saklanır.</p></footer></div>
-<script>{JS_ORTAK}</script>
+<script>{JS_SAYI if 'type="number"' in govde + betik else ''}{JS_ORTAK}</script>
 <script>{betik}</script>
 </body></html>
 """)
