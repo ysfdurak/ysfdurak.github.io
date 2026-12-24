@@ -9,6 +9,7 @@
  },
  "yok": {
   "esit": "Tanıtım sayfası: hesaplanan ya da iki ekranda tekrarlanan sayı yok; uygulamaların sayıları kendi depolarının ekran testinde.",
+  "turkce": "Kesit yalnız Türkçedir (hedef kitle Türk; İngilizce sürüm yapılmama kararı). İngilizcede yalnız tanıtım turu vardır.",
   "dil": "Sayfa Türkçe; İngilizce yalnız tanıtım turu (en-tour.js) olarak gelir. Karşılaştırılacak iki dilli sayı ekranı yok.",
   "gecersiz": "Giriş alanı yok.",
   "taslak": "Yazı alanı yok.",
