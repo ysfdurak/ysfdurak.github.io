@@ -8,6 +8,8 @@ Excel, SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan 
 - [Kesit İstatistik](https://github.com/ysfdurak/kesit-istatistik)
 - [Kesit Excel](https://github.com/ysfdurak/kesit-excel)
 
+**Telefonda tek uygulama:** ana sayfa telefona yüklenir (PWA). Kartlar her uygulamadaki son dersi gösterir, "Devam et" doğrudan o dersi açar; bir kez açılan uygulama internetsiz de çalışır. Uçtan uca denetim: `python3 tests/gezinme/gezinme.py <altı deponun klasörü>`.
+
 **Uçtan uca vaka:** ana sayfadaki "Bir depo vakasını baştan sona çöz" bölümü dört uygulamayı tek bir depo sorusunda birleştirir (SQL → Python → Power BI → İstatistik). Veri, beklenen sonuçlar ve sayfa üreteci: [vaka/depo-kaynak](vaka/depo-kaynak/README.md).
 
 Tek sayfalık statik site; `main` dalından Cloudflare Workers'ta yayınlanır. GitHub Pages eski adresten yönlendirme ve ilerleme aktarımı için açık kalır. Yazı tipleri SIL Open Font License ile dağıtılır (`vendor/fonts`).

@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://olcum.ysfdurak.com 'sha256-5+46dcCP0jxyBcELxgx4mSaS4g4ihNm4YgTPVnIuS04=' 'sha256-kYh/UBENI4pmx2KBwa7qJOwQtyyDj3tijMf2knpY4sc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://olcum.ysfdurak.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="tasima.js"></script><script src="olcum-ders.js" data-proje="kesit" data-uygulama defer></script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://olcum.ysfdurak.com 'sha256-M4KU/b+O2q6ij1Kwc+TsR4qppC/vvLspX3DSnn55C+g=' 'sha256-EJG5zUg0ZaP4htABW17xcSaNKiVBiP66qSBWSUuRm1k=' 'sha256-kYh/UBENI4pmx2KBwa7qJOwQtyyDj3tijMf2knpY4sc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://olcum.ysfdurak.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="tasima.js"></script><script src="olcum-ders.js" data-proje="kesit" data-uygulama defer></script>
 <title>Kesit: Türkçe veri eğitimi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Excel, SQL, Power BI, Python ve istatistiği Türkçe, kurulum ve hesap olmadan, tarayıcıda yaparak öğren. Ücretsiz portföy projesi.">
 <meta name="theme-color" content="#F1F0EC">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Dönen kullanıcı ya da telefona yüklenmiş uygulama: tanıtım yerine kaldığı dersler başta (ilk boyamadan önce karar verilir, sayfa kaymaz). -->
+<script>try{var s=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,d=['sql','pbi','python','istatistik','excel'].some(function(k){return localStorage.getItem('kesit.son.'+k)});if(s)document.documentElement.classList.add('yuklu');if(s||d)document.documentElement.classList.add('donen')}catch(e){}</script>
 <!-- Açılıştaki başlık ve giriş yazı tipleri baştan istenir; yazı tipi geç gelirse yedek yazı tipi kalır (fonts.css font-display: optional): başlık satır sayısı değişip sayfa kaymasın (CI telefon/masaüstü kayma ölçümü, 20 Aralık 2026: masaüstü CLS 0,136). -->
 <link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,8 +41,8 @@ h1{font:800 clamp(2.3rem,6vw,3.9rem)/1.04 var(--f-d);letter-spacing:-.025em;marg
 h2{font:800 1.55rem/1.2 var(--f-d);letter-spacing:-.015em;margin:0 0 6px}
 .lead{color:var(--muted);margin:0 0 20px;max-width:66ch}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.app{--c:var(--sql);--t:var(--sql-t);display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;text-decoration:none;transition:transform .15s,border-color .15s}
-.app:hover,.app:focus-visible{transform:translateY(-2px);border-color:var(--t)}
+.app{--c:var(--sql);--t:var(--sql-t);position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;text-decoration:none;transition:transform .15s,border-color .15s}
+.app:hover,.app:focus-within{transform:translateY(-2px);border-color:var(--t)}
 .app.pbi{--c:var(--pbi);--t:var(--pbi-t)} .app.py{--c:var(--py);--t:var(--py-t)} .app.st{--c:var(--st);--t:var(--st-t)} .app.xl{--c:var(--xl);--t:var(--xl-t)}
 .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:8px;border:1px solid var(--line);background:var(--surface-2)}
 .app h3{font:800 1.35rem var(--f-d);margin:0;letter-spacing:-.015em} .app h3 span{color:var(--t)}
@@ -49,7 +52,15 @@ h2{font:800 1.55rem/1.2 var(--f-d);letter-spacing:-.015em;margin:0 0 6px}
 .nums b{font:800 1.15rem var(--f-d);font-variant-numeric:tabular-nums}
 .nums span{font-size:.76rem;color:var(--muted)}
 .prog{font-size:.82rem;color:var(--t);font-weight:600;min-height:1.3em}
-.go{font-weight:600;color:var(--t)}
+.app h3 a{text-decoration:none}.app h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.go{position:relative;z-index:1;align-self:flex-start;font-weight:600;color:var(--t);text-decoration:none}
+.son{font-size:.94rem;line-height:1.35}.son small{display:block;color:var(--muted);font-size:.8rem}
+.app.devam .go{align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--ink);color:var(--bg)}.go:focus-visible,.app h3 a:focus-visible::after{outline:2px solid var(--t);outline-offset:2px}
+.yukle{margin-left:auto;font:600 .9rem var(--f-b);min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+/* Dönen kullanıcı: telefonda (yüklüyse her boyutta) kartlar sade ve başta */
+html.yuklu .hero{display:none}html.yuklu header{padding:18px 0}
+html.yuklu .app .shot,html.yuklu .app p,html.yuklu .app .nums{display:none}
+@media (max-width:820px){html.donen .hero{display:none}html.donen header{padding:14px 0}html.donen .app .shot,html.donen .app p,html.donen .app .nums{display:none}html.donen .apps{gap:10px}html.donen .app{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;gap:2px 12px;align-items:center}html.donen .app h3{font-size:1.15rem}html.donen .app .prog{grid-row:2;min-height:0}html.donen .app .son{grid-row:3}html.donen .app .son small{display:inline;margin-right:5px}html.donen .app .son small::after{content:":"}html.donen .app .go{grid-column:2;grid-row:1/4;align-self:center;padding:0 14px;min-height:44px;display:flex;align-items:center}html.donen .prog:empty{display:none}}
 section{padding:0 0 56px}
 .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .role{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:8px}
@@ -63,7 +74,7 @@ section{padding:0 0 56px}
 .steps a:hover{border-color:var(--ink)}
 .role small{color:var(--muted);font-size:.86rem;line-height:1.45}
 .links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0}.links a{font-weight:600}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:22px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:22px}
 .how b{display:block;font:700 1rem var(--f-d);margin-bottom:4px}
 .how p{margin:0;color:var(--muted);font-size:.92rem}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.86rem;color:var(--muted)}
@@ -87,7 +98,7 @@ footer a{font-weight:600}
 </head>
 <body><a class="skip" href="#m">İçeriğe geç</a>
 <div class="wrap">
-<header><div class="brand"><img src="favicon.svg" width="28" height="28" alt="">Kesit</div></header>
+<header><div class="brand"><img src="favicon.svg" width="28" height="28" alt="">Kesit<button type="button" class="yukle" id="yukle" hidden>Uygulamayı yükle</button></div></header>
 <main id="m">
 <div class="hero">
 <h1>Veri işinin temel araçları ve istatistik, Türkçe ve yaparak.</h1>
@@ -97,11 +108,11 @@ footer a{font-weight:600}
 <section aria-labelledby="ap">
 <h2 id="ap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Uygulamalar</h2>
 <div class="apps">
-<a class="app sql" href="/sql/" data-k="sql"><img class="shot" src="/kart/sql.webp" alt="Kesit SQL alıştırma ekranı" width="800" height="500" fetchpriority="high"><h3>Kesit <span>SQL</span></h3><p>Tarayıcıdaki gerçek veritabanında sorgu yaz. Altı SQL türünün yazımını karşılaştır.</p><div class="nums"><div><b>297</b><span>ders</span></div><div><b>2.015</b><span>alıştırma</span></div><div><b>602</b><span>pratik görevi</span></div></div><div class="prog"></div><span class="go">SQL'e başla →</span></a>
-<a class="app pbi" href="/powerbi/" data-k="pbi"><img class="shot" src="/kart/powerbi.webp" alt="Kesit Power BI örnek rapor ekranı" width="800" height="500" loading="lazy"><h3>Kesit <span>Power BI</span></h3><p>Tarayıcıda DAX ölçüsü yaz, rapor mantığını öğren, vaka paketleriyle Desktop'ta uygula.</p><div class="nums"><div><b>161</b><span>ders</span></div><div><b>1.459</b><span>alıştırma</span></div><div><b>24</b><span>örnek rapor</span></div></div><div class="prog"></div><span class="go">Power BI'a başla →</span></a>
-<a class="app py" href="/python/" data-k="python"><img class="shot" src="/kart/python.webp" alt="Kesit Python kod editörü ekranı" width="800" height="500" loading="lazy"><h3>Kesit <span>Python</span></h3><p>Gerçek Python'ı tarayıcında çalıştır: temellerden pandas'a, otomasyondan yapay zekâya.</p><div class="nums"><div><b>159</b><span>ders</span></div><div><b>3.288</b><span>alıştırma</span></div><div><b>562</b><span>pratik görevi</span></div></div><div class="prog"></div><span class="go">Python'a başla →</span></a>
-<a class="app st" href="/istatistik/" data-k="istatistik"><img class="shot" src="/kart/istatistik.webp" alt="Kesit İstatistik vaka ekranı" width="800" height="500" loading="lazy"><h3>Kesit <span>İstatistik</span></h3><p>Formülden önce veriyi gör: testler, regresyon, deney ve kalite. Aynı Kesit verileriyle SQL, Python ve DAX kodlu vakalar.</p><div class="nums"><div><b>120</b><span>ders</span></div><div><b>13</b><span>vaka</span></div><div><b>360</b><span>veri görevi</span></div></div><div class="prog"></div><span class="go">İstatistiğe başla →</span></a>
-<a class="app xl" href="/excel/" data-k="excel"><img class="shot" src="/kart/excel.webp" alt="Kesit Excel karşılama ekranı" width="800" height="500" loading="lazy"><h3>Kesit <span>Excel</span></h3><p>Tarayıcıdaki Excel ızgarasında Türkçe formül yaz: özet tablo, Power Query, grafik, makro ve Çözücü. Cevap gizli bir kopyada denetlenir.</p><div class="nums"><div><b>167</b><span>ders</span></div><div><b>607</b><span>alıştırma</span></div><div><b>204</b><span>işlev</span></div></div><div class="prog"></div><span class="go">Excel'e başla →</span></a>
+<article class="app sql" data-k="sql"><img class="shot" src="/kart/sql.webp" alt="Kesit SQL alıştırma ekranı" width="800" height="500" fetchpriority="high"><h3><a href="/sql/">Kesit <span>SQL</span></a></h3><p>Tarayıcıdaki gerçek veritabanında sorgu yaz. Altı SQL türünün yazımını karşılaştır.</p><div class="nums"><div><b>297</b><span>ders</span></div><div><b>2.015</b><span>alıştırma</span></div><div><b>602</b><span>pratik görevi</span></div></div><div class="prog"></div><div class="son" hidden></div><a class="go" href="/sql/">SQL'e başla →</a></article>
+<article class="app pbi" data-k="pbi"><img class="shot" src="/kart/powerbi.webp" alt="Kesit Power BI örnek rapor ekranı" width="800" height="500" loading="lazy"><h3><a href="/powerbi/">Kesit <span>Power BI</span></a></h3><p>Tarayıcıda DAX ölçüsü yaz, rapor mantığını öğren, vaka paketleriyle Desktop'ta uygula.</p><div class="nums"><div><b>161</b><span>ders</span></div><div><b>1.459</b><span>alıştırma</span></div><div><b>24</b><span>örnek rapor</span></div></div><div class="prog"></div><div class="son" hidden></div><a class="go" href="/powerbi/">Power BI'a başla →</a></article>
+<article class="app py" data-k="python"><img class="shot" src="/kart/python.webp" alt="Kesit Python kod editörü ekranı" width="800" height="500" loading="lazy"><h3><a href="/python/">Kesit <span>Python</span></a></h3><p>Gerçek Python'ı tarayıcında çalıştır: temellerden pandas'a, otomasyondan yapay zekâya.</p><div class="nums"><div><b>159</b><span>ders</span></div><div><b>3.288</b><span>alıştırma</span></div><div><b>562</b><span>pratik görevi</span></div></div><div class="prog"></div><div class="son" hidden></div><a class="go" href="/python/">Python'a başla →</a></article>
+<article class="app st" data-k="istatistik"><img class="shot" src="/kart/istatistik.webp" alt="Kesit İstatistik vaka ekranı" width="800" height="500" loading="lazy"><h3><a href="/istatistik/">Kesit <span>İstatistik</span></a></h3><p>Formülden önce veriyi gör: testler, regresyon, deney ve kalite. Aynı Kesit verileriyle SQL, Python ve DAX kodlu vakalar.</p><div class="nums"><div><b>120</b><span>ders</span></div><div><b>13</b><span>vaka</span></div><div><b>360</b><span>veri görevi</span></div></div><div class="prog"></div><div class="son" hidden></div><a class="go" href="/istatistik/">İstatistiğe başla →</a></article>
+<article class="app xl" data-k="excel"><img class="shot" src="/kart/excel.webp" alt="Kesit Excel karşılama ekranı" width="800" height="500" loading="lazy"><h3><a href="/excel/">Kesit <span>Excel</span></a></h3><p>Tarayıcıdaki Excel ızgarasında Türkçe formül yaz: özet tablo, Power Query, grafik, makro ve Çözücü. Cevap gizli bir kopyada denetlenir.</p><div class="nums"><div><b>167</b><span>ders</span></div><div><b>607</b><span>alıştırma</span></div><div><b>204</b><span>işlev</span></div></div><div class="prog"></div><div class="son" hidden></div><a class="go" href="/excel/">Excel'e başla →</a></article>
 </div>
 </section>
 <section id="vaka" aria-labelledby="vk">
@@ -133,6 +144,7 @@ footer a{font-weight:600}
 <h2 id="nc">Nasıl çalışır?</h2>
 <div class="how" style="margin-top:14px">
 <div><b>Kurulum yok</b><p>Kod tarayıcında çalışır, alıştırmalar anında denetlenir. Power BI vaka paketleri için Desktop gerekir.</p></div>
+<div><b>Telefonda tek simge</b><p>Android'de Chrome menüsünden “Uygulamayı yükle”, iPhone'da Safari'de Paylaş → “Ana Ekrana Ekle”. Beş uygulama tek simgeden açılır; açtıkların internetsiz de çalışır.</p></div>
 <div><b>Hesap yok</b><p>İlerlemen yalnızca kendi tarayıcında saklanır. Profil sayfasından yedeğini alabilirsin.</p></div>
 <div><b>Ortak veri setleri</b><p>E-ticaret, banka, İK, kurye, havayolu ve bisiklet verileri hayalidir, uygulamalar arasında ortaktır.</p></div>
 </div>
@@ -149,7 +161,32 @@ footer a{font-weight:600}
 </footer>
 </div>
 <script>
-document.querySelectorAll('.app').forEach(function(a){try{var o=JSON.parse(localStorage.getItem('kesit.ozet.'+a.dataset.k)||'null');if(o&&o.bitti>0&&o.toplam>0){a.querySelector('.prog').textContent=o.bitti+' / '+o.toplam+' ders tamam';a.querySelector('.go').textContent='Kaldığın yerden devam et →'}}catch(e){}});
+/* Uygulama kartları: her Kesit uygulaması çıkışta kesit.son.<k> (son ders) ve kesit.ozet.<k> (biten ders sayısı) yazar;
+   aynı alan adında oldukları için buradan okunur. Kart uygulamanın ana sayfasını, düğme doğrudan dersi açar. */
+function kartlar(){
+  var kap=document.querySelector('.apps'),oku=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}},sira=[];
+  [].forEach.call(document.querySelectorAll('.app'),function(a,i){
+    var k=a.dataset.k,o=oku('kesit.ozet.'+k),s=oku('kesit.son.'+k),ev=a.querySelector('h3 a').getAttribute('href'),go=a.querySelector('.go'),son=a.querySelector('.son');
+    if(!a.dataset.ilk){a.dataset.ilk=go.textContent;a.dataset.sira=i}
+    var ders=typeof s.ad==='string'&&/^#[^\s"'<>]+$/.test(s.adres||''),bitti=o.toplam>0&&o.bitti>=o.toplam;
+    a.classList.toggle('devam',ders&&!bitti);son.hidden=!ders||bitti;son.textContent='';
+    if(ders&&!bitti){var e=document.createElement('small');e.textContent=s.sira?'Sıradaki ders':'Son ders';son.append(e,s.ad);go.textContent='Devam et →';go.href=ev+s.adres;go.setAttribute('aria-label',a.querySelector('h3').textContent+': '+s.ad+' dersine devam et')}
+    else{go.textContent=o.bitti>0?'Aç →':a.dataset.ilk;go.href=ev;go.removeAttribute('aria-label')}
+    a.querySelector('.prog').textContent=o.toplam>0&&(o.bitti>0||ders)?o.bitti+' / '+o.toplam+' ders'+(bitti?' tamam':''):'';
+    sira.push([ders?+s.t||0:0,+a.dataset.sira,a]);
+  });
+  sira.sort(function(x,y){return y[0]-x[0]||x[1]-y[1]}).forEach(function(x,i){if(kap.children[i]!==x[2])kap.insertBefore(x[2],kap.children[i]||null)});
+}
+kartlar();
+/* Geri tuşuyla dönünce sayfa bellekten gelir; son ders o sırada değişmiştir */
+addEventListener('pageshow',function(e){if(e.persisted){kartlar();if(document.querySelector('.app.devam'))document.documentElement.classList.add('donen')}});
+/* Telefona yükleme: öneri yalnız burada; tek simge beş uygulamayı açar */
+var yukleOlay=null,yb=document.getElementById('yukle');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();yukleOlay=e;yb.hidden=false});
+addEventListener('appinstalled',function(){yukleOlay=null;yb.hidden=true});
+yb.addEventListener('click',function(){if(yukleOlay){yukleOlay.prompt();yukleOlay.userChoice.finally(function(){yukleOlay=null;yb.hidden=true})}});
+/* Eski github.io adresinde kurulmaz: orası yalnız yönlendirir */
+if('serviceWorker' in navigator&&/^(kesit\.ysfdurak\.com|localhost|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 </script>
 <script src="/en-tour.js" defer></script>
 <script src="/geri-bildirim.js" defer data-proje="Kesit" data-depo="ysfdurak/ysfdurak.github.io"></script>
