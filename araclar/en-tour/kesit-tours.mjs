@@ -41,7 +41,7 @@ const COMMON_GUIDE = {
   },
   review: {
     t: 'Review',
-    p: 'Spaced repetition: questions you got wrong come back after increasing intervals until you answer them correctly several times.',
+    p: 'Spaced repetition: everything you solve comes back after 1, 3, 7, 16 and 35 days; a wrong answer goes back to the start.',
   },
   test: {
     t: 'Placement test',
