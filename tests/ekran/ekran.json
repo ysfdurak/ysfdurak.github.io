@@ -18,5 +18,6 @@
   "bos": "Form yok.",
   "dosya": "İndirme (toplama_temiz.csv) yalnız Kesit SQL'de vakanın 1. adımı çözülmüşse çıkar; dosya Kesit SQL'in ürettiği tablonun aynısı, denetimi o depoda.",
   "iki_sekme": "Sayfa ilerleme yazmaz: Kesit uygulamalarının özetlerini yalnız okur; tek yazdığı tanıtım turunun küçültülme tercihi (tek değer)."
- }
+ },
+ "zaman": {"_aciklama": "Zaman matrisi: yalnız açılış (Kesit uygulamalarının ilerleme özetini okuyan tek sayfa) 38 anda.", "ekranlar": [{"ad": "açılış"}]}
 }
