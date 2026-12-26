@@ -10,6 +10,7 @@
   ],
   "shortcuts": [
     { "name": "Kesit SQL", "url": "/sql/" }, { "name": "Kesit Power BI", "url": "/powerbi/" },
-    { "name": "Kesit Python", "url": "/python/" }, { "name": "Kesit Excel", "url": "/excel/" }
+    { "name": "Kesit Python", "url": "/python/" }, { "name": "Kesit Excel", "url": "/excel/" },
+    { "name": "Kesit İstatistik", "url": "/istatistik/" }
   ]
 }

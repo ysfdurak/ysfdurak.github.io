@@ -57,6 +57,11 @@ def main():
         # Uygulamaya bakıp ders açmayan kişiye "Devam et" gösterilmez
         for yol, *_ in UYG: p.goto(A + yol + '/'); p.locator('header .kesit-don').wait_for(); p.wait_for_timeout(1200)
         p.goto(A); kontrol(p.locator('.app.devam').count() == 0 and p.locator('.hero').is_visible(), 'ders açmayana Devam et: ' + ', '.join(p.locator('.app.devam h3').all_inner_texts()))
+        # Kısa düzende hiç açılmamış uygulamanın kartı boş kalmaz (26 Aralık 2026: telefona yüklenince Excel ve İstatistik'te yalnız ad görünüyordu)
+        p.evaluate("localStorage.setItem('kesit.son.sql', JSON.stringify({ad:'Deneme', adres:'#ders-select'}))"); p.reload()
+        gorunen = p.locator('.app p:visible').count()
+        kontrol(not p.locator('.hero').is_visible() and gorunen == 4 and not p.locator('.app[data-k="sql"] p').is_visible(), f'dönen ana sayfada tanıtımı görünen kart {gorunen}/4'); tasma('ana sayfa (dönen, tek uygulama)')
+        p.evaluate("localStorage.removeItem('kesit.son.sql')")
         for yol, depo, ad, ilk, orta, k in UYG:
             print(yol)
             p.goto(A + yol + '/' + ('docs/' if yol in ('excel', 'istatistik') else '') + ilk); g = p.locator('main .ders-gecis'); g.wait_for(state='attached')
