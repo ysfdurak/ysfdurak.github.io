@@ -27,7 +27,7 @@ jobs:
       - name: Playwright
         run: |
           pip install --quiet playwright==1.*
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Açılış kayması ve LCP (tests/ekran/ekran.json)
         run: |
           (python3 -m http.server 8790 --bind 127.0.0.1 > /dev/null 2>&1 &)
