@@ -28,5 +28,5 @@ jobs:
         with: { repository: ysfdurak/kesit-excel, path: kesit-excel }
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
-      - run: pip install --quiet playwright==1.* && python -m playwright install --with-deps chromium
+      - run: pip install --quiet playwright==1.* && python -m playwright install chromium
       - run: python3 ysfdurak.github.io/tests/gezinme/gezinme.py "$GITHUB_WORKSPACE"
