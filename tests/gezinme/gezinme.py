@@ -2,7 +2,7 @@
 Yerelde: python3 tests/gezinme/gezinme.py <altı deponun yan yana durduğu klasör>
 Beklentiler: 1) her uygulamada "‹ Kesit" ana sayfaya döner, 2) alt menünün ilk adı uygulamanın adıdır, 3) her derste Önceki/Sonraki
 aynı biçimdedir, 4) ana sayfadaki "Devam et" son dersi açar, son çalışılan üsttedir, 5) ana sayfa ve açılmış uygulama çevrimdışı açılır,
-6) hiçbir ekranda yatay taşma ve sayfa hatası yok."""
+6) hiçbir ekranda yatay taşma ve sayfa hatası yok, 7) "İçeriğe geç" dersten çıkarmaz, odağı içeriğe taşır."""
 import functools, http.server, os, re, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
@@ -75,6 +75,11 @@ def main():
             don = p.locator('header .kesit-don'); kutu = don.bounding_box()
             kontrol(kutu and kutu['height'] >= 44 and kutu['x'] < 30, f'{yol}: ‹ Kesit düğmesi {kutu}')
             tasma(yol + ' ders'); cek(yol + '_ders'); g.scroll_into_view_if_needed(); cek(yol + '_gecis')
+            # "İçeriğe geç" (31 Aralık 2026): klavyeyle basınca dört uygulama dersten ana sayfaya atıyordu
+            gec = p.locator('a[href="#main"]').first; adres = p.url; gec.focus(); p.keyboard.press('Enter'); p.wait_for_timeout(700)
+            kontrol(p.locator('main h1').first.inner_text() == baslik and p.url == adres, f'{yol}: "İçeriğe geç" dersten çıkardı: {p.url}')
+            kontrol(p.evaluate("()=>document.activeElement&&document.activeElement.id==='main'"), f'{yol}: "İçeriğe geç" odağı içeriğe taşımadı')
+            if p.url != adres: p.goto(adres); p.locator('main .ders-gecis').wait_for(state='attached'); p.wait_for_timeout(600)
             g.locator('.ileri').click(); p.wait_for_timeout(700)
             kontrol(p.locator('main h1').first.inner_text() != baslik, f'{yol}: Sonraki başka ders açmadı')
             p.locator('main .ders-gecis .geri').click(); p.wait_for_timeout(700)
