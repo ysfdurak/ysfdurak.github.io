@@ -146,8 +146,12 @@ $('#calistir').onclick=calistir;
 $('#cozum').onclick=()=>{$('#ed').value=COZUM;dur('Çözüm yazıldı. “Çalıştır ve denetle” ile dene.');};
 $('#sifirla').onclick=()=>{$('#ed').value=BAS;$('#sonuc').innerHTML='';$('#kontrol').innerHTML='';dur('Başlangıç sorgusu geri yüklendi.');};
 document.querySelectorAll('[data-hazir]').forEach(b=>b.onclick=()=>{if(!SQLM)return;const db=kur();try{goster(db.exec(b.dataset.hazir).pop());dur('Keşif sorgusu: '+b.textContent+'. Sorgun değişmedi.');}catch(e){dur(e.message)}finally{db.close()}});
-$('#indir').onclick=()=>{if(son)vkCsvIndir('toplama_temiz.csv',son.columns,son.values);else{const db=kur();try{db.exec(COZUM);const t=db.exec('SELECT * FROM toplama_temiz ORDER BY satir_id')[0];vkCsvIndir('toplama_temiz.csv',t.columns,t.values);}finally{db.close()}}};
-initSqlJs().then(m=>{SQLM=m;dur('SQL motoru hazır. Sorguyu tamamla ve çalıştır.');},e=>dur('SQL motoru yüklenemedi: '+e.message));
+$('#indir').onclick=()=>{if(son)vkCsvIndir('toplama_temiz.csv',son.columns,son.values);else{if(!SQLM)return;const db=kur();try{db.exec(COZUM);const t=db.exec('SELECT * FROM toplama_temiz ORDER BY satir_id')[0];vkCsvIndir('toplama_temiz.csv',t.columns,t.values);}finally{db.close()}}};
+// sql-asm.js (1,3 MB) defer ile iner: CSP meta satırı önden tarayıcıyı kapattığı için engelleyen betik ilk boyamayı
+// ~8 sn bekletiyordu (yavaş 4G). Bu satır içi betik ondan önce çalışır; motor DOMContentLoaded'da (defer betikler bitince) kurulur.
+const vkMotor=()=>{if(typeof initSqlJs!=='function'){dur('SQL motoru yüklenemedi: sql-asm.js açılmadı.');return;}
+  initSqlJs().then(m=>{SQLM=m;dur('SQL motoru hazır. Sorguyu tamamla ve çalıştır.');},e=>dur('SQL motoru yüklenemedi: '+e.message));};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vkMotor,{once:true});else vkMotor();
 """
 )
 
@@ -504,7 +508,7 @@ HEDEF = {
     "istatistik": CIKTI / "kesit-istatistik/vaka/depo",
 }
 SAYFA = {
-    "sql": sayfa("sql", "SQL ile veriyi hazırla", "Depo toplama vakası, 1. adım: el terminali kayıtlarını SQL ile temizle ve özetle.", sql_govde, sql_betik, '<script src="../../vendor/sql-asm.js"></script>'),
+    "sql": sayfa("sql", "SQL ile veriyi hazırla", "Depo toplama vakası, 1. adım: el terminali kayıtlarını SQL ile temizle ve özetle.", sql_govde, sql_betik, '<script src="../../vendor/sql-asm.js" defer></script>'),
     "python": sayfa("python", "Python ile veriyi denetle", "Depo toplama vakası, 2. adım: SQL çıktısını pandas ile denetle; temizlik ve karşılaştırılabilirlik.", py_govde, py_betik),
     "pbi": sayfa("pbi", "Power BI'da göster", "Depo toplama vakası, 3. adım: DAX ölçüleriyle kazancı panoda göster.", pbi_govde, pbi_betik, PBI_CSS),
     "istatistik": sayfa("istatistik", "İstatistikle karar sınırını açıkla", "Depo toplama vakası, 4. adım: istatistiksel fark var ama operasyonel olarak yeterli mi?", st_govde, st_betik),
